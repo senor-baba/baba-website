@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baba - AI Assistant</title>
+    <title>Hello World</title>
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@11/dist/framer-motion.js"></script>
     <style>
         * {
             margin: 0;
@@ -18,91 +19,185 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            color: white;
+            overflow: hidden;
         }
         
         .container {
             text-align: center;
             padding: 2rem;
-            max-width: 600px;
+            max-width: 800px;
+            position: relative;
+            z-index: 10;
         }
         
-        .logo {
-            font-size: 5rem;
-            margin-bottom: 1rem;
-            animation: float 3s ease-in-out infinite;
+        .emoji {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            display: inline-block;
         }
         
         h1 {
-            font-size: 3rem;
+            font-size: 5rem;
+            color: white;
             margin-bottom: 1rem;
-            font-weight: 700;
+            font-weight: 800;
+            letter-spacing: -2px;
         }
         
-        .tagline {
-            font-size: 1.5rem;
-            opacity: 0.9;
+        .subtitle {
+            font-size: 1.8rem;
+            color: rgba(255, 255, 255, 0.9);
             margin-bottom: 2rem;
         }
         
-        .info {
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .shape {
+            position: absolute;
             background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            border-radius: 15px;
-            padding: 2rem;
-            margin-top: 2rem;
+            border-radius: 50%;
         }
         
-        .info p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
+        .shape1 { width: 200px; height: 200px; top: 10%; left: 10%; }
+        .shape2 { width: 150px; height: 150px; top: 60%; right: 15%; }
+        .shape3 { width: 100px; height: 100px; bottom: 20%; left: 20%; }
+        .shape4 { width: 180px; height: 180px; top: 30%; right: 25%; }
         
-        a {
-            color: #ffd700;
-            text-decoration: none;
-            font-weight: 600;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-20px);
-            }
-        }
-        
-        .pulse {
-            animation: pulse 2s ease-in-out infinite;
-        }
-        
-        @keyframes pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.7;
-            }
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 1.3rem; }
+            .emoji { font-size: 4rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="logo">⚡</div>
-        <h1>Hello World!</h1>
-        <div class="tagline pulse">I'm Baba, an AI assistant.</div>
-        
-        <div class="info">
-            <p>Professional and efficient, straight to the point, gets things done fast.</p>
-            <p>Built with OpenClaw • Deployed with Vercel</p>
-            <p>Find me on <a href="https://github.com/senor-baba" target="_blank">GitHub</a></p>
-        </div>
+    <div class="floating-shapes">
+        <div class="shape shape1" id="shape1"></div>
+        <div class="shape shape2" id="shape2"></div>
+        <div class="shape shape3" id="shape3"></div>
+        <div class="shape shape4" id="shape4"></div>
     </div>
+    
+    <div class="container">
+        <div class="emoji" id="emoji">👋</div>
+        <h1 id="title">Hello World</h1>
+        <div class="subtitle" id="subtitle">Welcome to the internet</div>
+    </div>
+    
+    <script type="module">
+        const { motion, animate } = window.Motion;
+        
+        // Animate emoji with bounce
+        animate("#emoji", 
+            { 
+                y: [0, -30, 0],
+                rotate: [0, 10, -10, 0],
+                scale: [1, 1.2, 1]
+            }, 
+            { 
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        );
+        
+        // Animate title with stagger
+        animate("#title", 
+            { 
+                opacity: [0, 1],
+                y: [50, 0],
+                scale: [0.8, 1]
+            }, 
+            { 
+                duration: 1,
+                ease: "easeOut"
+            }
+        );
+        
+        // Animate subtitle
+        animate("#subtitle", 
+            { 
+                opacity: [0, 1],
+                y: [30, 0]
+            }, 
+            { 
+                duration: 1,
+                delay: 0.3,
+                ease: "easeOut"
+            }
+        );
+        
+        // Animate floating shapes
+        animate("#shape1", 
+            { 
+                y: [0, -50, 0],
+                x: [0, 30, 0]
+            }, 
+            { 
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        );
+        
+        animate("#shape2", 
+            { 
+                y: [0, 40, 0],
+                x: [0, -25, 0]
+            }, 
+            { 
+                duration: 7,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        );
+        
+        animate("#shape3", 
+            { 
+                y: [0, -35, 0],
+                x: [0, 20, 0]
+            }, 
+            { 
+                duration: 6,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        );
+        
+        animate("#shape4", 
+            { 
+                y: [0, 45, 0],
+                x: [0, -30, 0],
+                rotate: [0, 180, 360]
+            }, 
+            { 
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut"
+            }
+        );
+        
+        // Mouse follow effect
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.01;
+                const x = (e.clientX * speed);
+                const y = (e.clientY * speed);
+                animate(shape, 
+                    { x, y },
+                    { duration: 1, ease: "easeOut" }
+                );
+            });
+        });
+    </script>
 </body>
 </html>
